@@ -1,0 +1,53 @@
+.gantt-root {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.gantt-svg {
+    display: block;
+    background: #FFFFFF;
+}
+
+.gantt-bars {
+    .task-bar {
+        cursor: pointer;
+        transition: opacity 120ms ease;
+    }
+
+    .task-bar:hover {
+        opacity: 1 !important;
+    }
+
+    .task-label {
+        pointer-events: none;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+}
+
+.gantt-axis {
+    .x-axis, .y-axis {
+        text {
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+    }
+}
+
+.gantt-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(32, 32, 32, 0.92);
+    color: #FFFFFF;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    max-width: 260px;
+
+    .title {
+        font-weight: 600;
+        margin-bottom: 2px;
+    }
+}

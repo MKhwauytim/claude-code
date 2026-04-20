@@ -1,0 +1,118 @@
+{
+  "dataRoles": [
+    {
+      "displayName": "Task",
+      "name": "task",
+      "kind": "Grouping",
+      "description": "The task name or identifier."
+    },
+    {
+      "displayName": "Start Date",
+      "name": "startDate",
+      "kind": "Grouping",
+      "description": "The task start date."
+    },
+    {
+      "displayName": "End Date",
+      "name": "endDate",
+      "kind": "Grouping",
+      "description": "The task end date."
+    },
+    {
+      "displayName": "Category",
+      "name": "category",
+      "kind": "Grouping",
+      "description": "Optional grouping/category used to color bars."
+    },
+    {
+      "displayName": "% Complete",
+      "name": "progress",
+      "kind": "Measure",
+      "description": "Optional progress value between 0 and 1 (or 0-100)."
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        {
+          "task": { "max": 1 },
+          "startDate": { "max": 1 },
+          "endDate": { "max": 1 },
+          "category": { "max": 1 },
+          "progress": { "max": 1 }
+        }
+      ],
+      "table": {
+        "rows": {
+          "select": [
+            { "for": { "in": "task" } },
+            { "for": { "in": "startDate" } },
+            { "for": { "in": "endDate" } },
+            { "for": { "in": "category" } },
+            { "for": { "in": "progress" } }
+          ]
+        }
+      }
+    }
+  ],
+  "objects": {
+    "taskConfig": {
+      "displayName": "Task bars",
+      "properties": {
+        "barColor": {
+          "displayName": "Default bar color",
+          "type": { "fill": { "solid": { "color": true } } }
+        },
+        "progressColor": {
+          "displayName": "Progress overlay color",
+          "type": { "fill": { "solid": { "color": true } } }
+        },
+        "barHeight": {
+          "displayName": "Bar height (px)",
+          "type": { "numeric": true }
+        },
+        "showProgress": {
+          "displayName": "Show % complete",
+          "type": { "bool": true }
+        }
+      }
+    },
+    "axis": {
+      "displayName": "Axis",
+      "properties": {
+        "fontSize": {
+          "displayName": "Font size",
+          "type": { "formatting": { "fontSize": true } }
+        },
+        "fontColor": {
+          "displayName": "Font color",
+          "type": { "fill": { "solid": { "color": true } } }
+        },
+        "gridColor": {
+          "displayName": "Grid color",
+          "type": { "fill": { "solid": { "color": true } } }
+        }
+      }
+    },
+    "tooltip": {
+      "displayName": "Tooltip",
+      "properties": {
+        "enabled": {
+          "displayName": "Enable tooltips",
+          "type": { "bool": true }
+        }
+      }
+    }
+  },
+  "supportsHighlight": true,
+  "sorting": {
+    "default": {}
+  },
+  "tooltips": {
+    "supportedTypes": {
+      "default": true,
+      "canvas": true
+    },
+    "roles": ["task"]
+  }
+}
